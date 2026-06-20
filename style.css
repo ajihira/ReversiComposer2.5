@@ -1,0 +1,274 @@
+:root {
+  --bg: #1a2e1a;
+  --panel: #243824;
+  --board: #2d6a2d;
+  --line: #1e4d1e;
+  --black-disc: #1a1a1a;
+  --white-disc: #f5f5f0;
+  --hint: rgba(255, 220, 80, 0.45);
+  --text: #e8f0e8;
+  --muted: #9ab89a;
+  --accent: #7dd87d;
+  --danger: #e88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+  background: linear-gradient(160deg, #0f1f0f 0%, var(--bg) 50%, #152515 100%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.panel.hidden {
+  display: none;
+}
+
+.setup-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+legend {
+  padding: 0 0.4rem;
+  color: var(--accent);
+}
+
+fieldset label {
+  display: block;
+  margin: 0.4rem 0;
+  cursor: pointer;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #3a523a;
+  color: var(--text);
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #4a624a;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #0f1f0f;
+  font-weight: 600;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #9ee89e;
+}
+
+.game-info {
+  margin-bottom: 1rem;
+}
+
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.timing {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.board-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(92vw, 400px);
+  height: min(92vw, 400px);
+  background: var(--board);
+  border: 4px solid #1a3d1a;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.cell {
+  position: relative;
+  border: 1px solid var(--line);
+  cursor: default;
+  aspect-ratio: 1;
+}
+
+.cell.playable {
+  cursor: pointer;
+}
+
+.cell.playable::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--hint);
+  pointer-events: none;
+}
+
+.cell.playable:hover::after {
+  inset: 28%;
+  background: rgba(255, 220, 80, 0.7);
+}
+
+.disc {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.disc.black {
+  background: radial-gradient(circle at 35% 35%, #444, var(--black-disc));
+}
+
+.disc.white {
+  background: radial-gradient(circle at 35% 35%, #fff, #ddd);
+}
+
+.disc.flip {
+  animation: flipDisc 0.35s ease;
+}
+
+@keyframes flipDisc {
+  50% { transform: scaleX(0.1); }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.message {
+  margin-top: 1rem;
+  min-height: 1.5em;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.timing-result {
+  color: var(--muted);
+}
+
+.dev-metrics {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+#result-panel h2 {
+  margin-top: 0;
+}
+
+#kifu-dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  max-width: 90vw;
+}
+
+#kifu-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#kifu-dialog form {
+  padding: 1.25rem;
+}
+
+#kifu-text {
+  width: 100%;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.85rem;
+  background: #1a281a;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem;
+  resize: vertical;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .controls .btn {
+    flex: 1 1 45%;
+  }
+}

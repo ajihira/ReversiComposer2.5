@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リバーシ - CPU対戦</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>リバーシ</h1>
+      <p class="subtitle">人間 vs CPU</p>
+    </header>
+
+    <section id="setup-panel" class="panel">
+      <h2>対局設定</h2>
+      <div class="setup-grid">
+        <fieldset>
+          <legend>あなたの石</legend>
+          <label><input type="radio" name="human-color" value="black" checked> 黒（先手）</label>
+          <label><input type="radio" name="human-color" value="white"> 白（後手）</label>
+        </fieldset>
+        <fieldset>
+          <legend>CPUレベル</legend>
+          <label><input type="radio" name="cpu-level" value="1"> Lv1（最弱）</label>
+          <label><input type="radio" name="cpu-level" value="2"> Lv2</label>
+          <label><input type="radio" name="cpu-level" value="3" checked> Lv3</label>
+          <label><input type="radio" name="cpu-level" value="4"> Lv4</label>
+          <label><input type="radio" name="cpu-level" value="5"> Lv5（最強）</label>
+        </fieldset>
+      </div>
+      <button id="btn-start" class="btn primary">対局開始</button>
+    </section>
+
+    <section id="game-panel" class="panel hidden">
+      <div class="game-info">
+        <div class="info-row">
+          <span id="turn-label">手番</span>
+          <span id="score-label">黒 2 - 白 2</span>
+        </div>
+        <div class="info-row timing">
+          <span id="last-think-label">直近CPU思考: —</span>
+          <span id="total-think-label">CPU合計思考: 0 ms</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="リバーシ盤"></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-undo" class="btn" disabled>1手戻る</button>
+        <button id="btn-pass" class="btn" disabled>パス</button>
+        <button id="btn-kifu" class="btn">棋譜出力</button>
+        <button id="btn-restart" class="btn">設定に戻る</button>
+      </div>
+
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section id="result-panel" class="panel hidden">
+      <h2>対局終了</h2>
+      <p id="result-text"></p>
+      <p id="result-think-total" class="timing-result"></p>
+      <div id="dev-metrics" class="dev-metrics"></div>
+      <button id="btn-play-again" class="btn primary">もう一度</button>
+    </section>
+  </div>
+
+  <dialog id="kifu-dialog">
+    <form method="dialog">
+      <h3>棋譜</h3>
+      <textarea id="kifu-text" readonly rows="14" cols="48"></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="btn-copy-kifu" class="btn">コピー</button>
+        <button value="close" class="btn primary">閉じる</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="dev-metrics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
